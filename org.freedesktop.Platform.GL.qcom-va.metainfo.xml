@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="runtime">
+  <id>org.freedesktop.Platform.GL.qcom-va</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Qualcomm Iris VA-API driver</name>
+  <summary>Hardware video decoding and encoding on Qualcomm devices</summary>
+  <url type="homepage">https://github.com/jambonmcyeah/qcom-va-driver</url>
+</component>

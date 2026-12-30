@@ -1,0 +1,35 @@
+# build.sh replaces 25.08 to build for other versions of the runtime.
+id: org.freedesktop.Platform.GL.qcom-va
+branch: '25.08'
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+build-extension: true
+separate-locales: false
+appstream-compose: false
+build-options:
+  prefix: /usr/lib/aarch64-linux-gnu/GL/qcom-va
+  libdir: /usr/lib/aarch64-linux-gnu/GL/qcom-va/lib
+modules:
+  - name: qcom-va-driver
+    only-arches: [aarch64]
+    buildsystem: meson
+    config-opts:
+      - -Dgpu_copy=enabled
+      - -Dvulkan_vpp=enabled
+      - -Dcdsp_vpp=disabled
+      - -Dv4l2_symlink=false
+    run-tests: true
+    sources:
+      - type: git
+        url: https://github.com/jambonmcyeah/qcom-va-driver.git
+        commit: f71edf3e38431fc23644f52c6f9db9772535cbe6
+  - name: metainfo
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 -t ${FLATPAK_DEST}/share/metainfo ${FLATPAK_ID}.metainfo.xml
+    sources:
+      - type: file
+        path: org.freedesktop.Platform.GL.qcom-va.metainfo.xml
+cleanup:
+  - /share/doc
