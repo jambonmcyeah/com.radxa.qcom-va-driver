@@ -23,7 +23,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/jambonmcyeah/qcom-va-driver.git
-        commit: f71edf3e38431fc23644f52c6f9db9772535cbe6
+        commit: 55591a9cfc62de6dff3b8796b5ad58e5d2c3e98f
   - name: metainfo
     buildsystem: simple
     build-commands:
